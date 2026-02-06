@@ -1,28 +1,26 @@
-import { useState } from "react";
-import { getHealth } from "../../../api/health";
+import { useGames } from "../hooks/useGames";
 
 export function GamesPage() {
-    const [result, setResult] = useState<string>("");
+    const { data, isLoading, isError } = useGames();
 
-    async function handlePing() {
-        try {
-            const data = await getHealth();
-            setResult(JSON.stringify(data, null, 2));
-        } catch (err) {
-            setResult("Error pegándole al backend. Revisa consola/network.");
-            console.error(err);
-        }
+    if (isLoading) return <p>Cargando juegos...</p>;
+    if (isError) return <p>Error cargando juegos.</p>;
+
+    if (!data || data.length === 0) {
+        return <p>No hay juegos todavía.</p>;
     }
 
     return (
         <div>
             <h2>Games</h2>
-            <button onClick={handlePing}>Ping backend</button>
-            {result && (
-                <pre style={{ marginTop: 12, padding: 12, background: "#f5f5f5" }}>
-                    {result}
-                </pre>
-            )}
+
+            <ul>
+                {data.map((g) => (
+                    <li key={g.id}>
+                        <strong>{g.title}</strong> ({g.status})
+                    </li>
+                ))}
+            </ul>
         </div>
     );
 }
