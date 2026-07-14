@@ -1,19 +1,13 @@
-import { createBrowserRouter, Navigate } from "react-router-dom";
+import { createBrowserRouter } from "react-router-dom";
 import { AppLayout } from "../shared/components/AppLayout";
-import { LoginPage } from "../features/auth/pages/LoginPage";
+import { DashboardPage } from "../features/dashboard/pages/DashboardPage";
 import { GamesPage } from "../features/games/pages/GamesPage";
-import { HealthPage } from "../features/test/pages/HealthPage";
-
-export const router = createBrowserRouter([
-    {
-        path: "/",
-        element: <AppLayout />,
-        children: [
-            { index: true, element: <Navigate to="/games" replace /> },
-            { path: "games", element: <GamesPage /> },
-            { path: "health", element: <HealthPage /> },
-        ],
-    },
-    { path: "/login", element: <LoginPage /> },
-    { path: "*", element: <div>404</div> },
-]);
+import { GameDetailPage } from "../features/games/pages/GameDetailPage";
+import { CollectionPage } from "../features/collection/pages/CollectionPage";
+import { ProfilePage } from "../features/profile/pages/ProfilePage";
+import { PublicHomePage } from "../features/public/pages/PublicHomePage";
+import { LoginPage } from "../features/auth/pages/LoginPage";
+import { CommunityPage } from "../features/community/pages/CommunityPage";
+import { PublicProfilePage } from "../features/community/pages/PublicProfilePage";
+import { NotFoundPage } from "../shared/pages/NotFoundPage";
+export const router=createBrowserRouter([{path:"/",element:<PublicHomePage/>},{path:"/login",element:<LoginPage/>},{path:"/comunidad",element:<CommunityPage/>},{element:<AppLayout/>,children:[{path:"inicio",element:<DashboardPage/>},{path:"catalogo",element:<GamesPage/>},{path:"catalogo/:slug",element:<GameDetailPage/>},{path:"coleccion",element:<CollectionPage/>},{path:"perfil",element:<ProfilePage/>},{path:"usuarios/:username",element:<PublicProfilePage/>},{path:"*",element:<NotFoundPage/>}]}]);

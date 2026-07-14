@@ -1,8 +1,2 @@
-export function LoginPage() {
-    return (
-        <div>
-            <h2>Login</h2>
-            <p>Aquí irá el login.</p>
-        </div>
-    );
-}
+import { Link } from "react-router-dom";
+export function LoginPage(){return <main className="login-page"><Link className="brand" to="/"><span className="brand__mark">G</span><span>Game<span>Log</span></span></Link><section><p className="eyebrow">Bienvenido de vuelta</p><h1>Entra a tu GameLog</h1><p>Esta pantalla es parte del prototipo. Puedes acceder a la demo sin credenciales reales.</p><label>Correo electrónico<input type="email" placeholder="jugador@ejemplo.com"/></label><label>Contraseña<input type="password" placeholder="••••••••"/></label><Link className="button button--primary button--full" to="/inicio">Entrar a la demo</Link><small>¿Aún no tienes cuenta? <Link to="/inicio">Crear cuenta de prueba</Link></small></section></main>}

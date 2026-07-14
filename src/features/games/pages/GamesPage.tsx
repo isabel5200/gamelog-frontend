@@ -1,26 +1,4 @@
-import { useGames } from "../hooks/useGames";
-
-export function GamesPage() {
-    const { data, isLoading, isError } = useGames();
-
-    if (isLoading) return <p>Cargando juegos...</p>;
-    if (isError) return <p>Error cargando juegos.</p>;
-
-    if (!data || data.length === 0) {
-        return <p>No hay juegos todavía.</p>;
-    }
-
-    return (
-        <div>
-            <h2>Games</h2>
-
-            <ul>
-                {data.map((g) => (
-                    <li key={g.id}>
-                        <strong>{g.title}</strong> ({g.status})
-                    </li>
-                ))}
-            </ul>
-        </div>
-    );
-}
+import { useState } from "react";
+import { gameRepository } from "../../../services/gameRepository";
+import { EmptyState, GameGrid, PageHeader } from "../../../shared/components/Ui";
+export function GamesPage(){const games=gameRepository.getAll();const [search,setSearch]=useState("");const [genre,setGenre]=useState("");const [platform,setPlatform]=useState("");const [year,setYear]=useState("");const [rating,setRating]=useState("");const [sort,setSort]=useState("rating");const genres=[...new Set(games.flatMap(g=>g.genres))].sort();const platforms=[...new Set(games.flatMap(g=>g.platforms))].sort();const years=[...new Set(games.map(g=>g.releaseDate.slice(0,4)))].sort((a,b)=>b.localeCompare(a));const filtered=games.filter(g=>g.title.toLowerCase().includes(search.toLowerCase())&&(!genre||g.genres.includes(genre))&&(!platform||g.platforms.includes(platform))&&(!year||g.releaseDate.startsWith(year))&&(!rating||g.averageRating>=Number(rating))).sort((a,b)=>sort==="title"?a.title.localeCompare(b.title):sort==="date"?b.releaseDate.localeCompare(a.releaseDate):b.averageRating-a.averageRating);const clear=()=>{setSearch("");setGenre("");setPlatform("");setYear("");setRating("")};return <><PageHeader eyebrow="Descubre tu próxima aventura" title="Catálogo de juegos" description="Explora títulos, filtra por tus preferencias y crea tu colección."/><section className="filter-panel"><div className="search"><span>⌕</span><input aria-label="Buscar juegos" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Buscar por título…"/></div><div className="filters"><select aria-label="Género" value={genre} onChange={e=>setGenre(e.target.value)}><option value="">Todos los géneros</option>{genres.map(v=><option key={v}>{v}</option>)}</select><select aria-label="Plataforma" value={platform} onChange={e=>setPlatform(e.target.value)}><option value="">Todas las plataformas</option>{platforms.map(v=><option key={v}>{v}</option>)}</select><select aria-label="Año" value={year} onChange={e=>setYear(e.target.value)}><option value="">Cualquier año</option>{years.map(v=><option key={v}>{v}</option>)}</select><select aria-label="Calificación mínima" value={rating} onChange={e=>setRating(e.target.value)}><option value="">Cualquier nota</option><option value="9">9+ excelente</option><option value="8.5">8.5+ notable</option><option value="8">8+ buena</option></select></div></section><div className="results-bar"><p><strong>{filtered.length}</strong> juegos encontrados</p><label>Ordenar por <select value={sort} onChange={e=>setSort(e.target.value)}><option value="rating">Mejor calificados</option><option value="title">Título A–Z</option><option value="date">Más recientes</option></select></label></div>{filtered.length?<GameGrid games={filtered}/>:<EmptyState title="No encontramos ese juego" message="Cambia o elimina alguno de los filtros para ampliar la búsqueda." action={<button className="button button--primary" onClick={clear}>Limpiar filtros</button>}/>}</>}

@@ -1,26 +1,4 @@
-import { Outlet, Link } from "react-router-dom";
-
-export function AppLayout() {
-    return (
-        <div style={{ fontFamily: "system-ui", padding: 16 }}>
-            <header
-                style={{
-                    display: "flex",
-                    gap: 12,
-                    alignItems: "center",
-                    marginBottom: 16,
-                }}
-            >
-                <h1 style={{ margin: 0, fontSize: 20 }}>GameLog</h1>
-                <nav style={{ display: "flex", gap: 10 }}>
-                    <Link to="/games">Games</Link>
-                    <Link to="/login">Login</Link>
-                </nav>
-            </header>
-
-            <main>
-                <Outlet />
-            </main>
-        </div>
-    );
-}
+import { NavLink, Outlet } from "react-router-dom";
+import { mockUser } from "../../mocks/user";
+const links=[{to:"/inicio",icon:"⌂",label:"Inicio",end:true},{to:"/catalogo",icon:"▦",label:"Catálogo"},{to:"/coleccion",icon:"◇",label:"Mi colección"},{to:"/comunidad",icon:"◌",label:"Comunidad"},{to:"/perfil",icon:"○",label:"Perfil"}];
+export function AppLayout(){return <div className="app-shell"><aside className="sidebar"><a className="brand" href="/inicio"><span className="brand__mark">G</span><span>Game<span>Log</span></span></a><nav>{links.map(l=><NavLink key={l.to} to={l.to} end={l.end}><span>{l.icon}</span>{l.label}</NavLink>)}</nav><div className="sidebar__user"><div className="avatar">{mockUser.avatar}</div><div><strong>{mockUser.name}</strong><small>@{mockUser.username}</small></div></div></aside><main className="main-content"><div className="mobile-top"><a className="brand" href="/inicio"><span className="brand__mark">G</span><span>Game<span>Log</span></span></a><div className="avatar">{mockUser.avatar}</div></div><Outlet/></main><nav className="mobile-nav">{links.map(l=><NavLink key={l.to} to={l.to} end={l.end}><span>{l.icon}</span><small>{l.label}</small></NavLink>)}</nav></div>}
